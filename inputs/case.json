@@ -1,0 +1,212 @@
+{
+  "lines": {
+    "sink": {
+      "valve": "S",
+      "port": "pS"
+    },
+    "utility": {
+      "valve": "U",
+      "port": "pU"
+    },
+    "guest": {
+      "valve": "G",
+      "port": "pG"
+    }
+  },
+  "cross": {
+    "valve": "B",
+    "joins": [
+      "sink",
+      "utility"
+    ]
+  },
+  "mounts": {
+    "D": [
+      {
+        "boot": 1,
+        "zone": "tray"
+      },
+      {
+        "boot": 2,
+        "zone": "common"
+      }
+    ],
+    "E": [
+      {
+        "boot": 1,
+        "zone": "guest"
+      }
+    ]
+  },
+  "windows": [
+    {
+      "id": "clean",
+      "span": [
+        0,
+        2
+      ],
+      "open": [],
+      "probe": [
+        "D",
+        1
+      ],
+      "baseline": "damp",
+      "delta": [
+        -2,
+        0
+      ]
+    },
+    {
+      "id": "unclear",
+      "span": [
+        2,
+        5
+      ],
+      "open": [
+        "S"
+      ],
+      "bypass": "unknown",
+      "probe": [
+        "D",
+        2
+      ],
+      "baseline": "damp",
+      "delta": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": "isolated",
+      "span": [
+        6,
+        9
+      ],
+      "open": [
+        "U"
+      ],
+      "bypass": "closed",
+      "probe": [
+        "D",
+        2
+      ],
+      "baseline": "dry",
+      "delta": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "guest",
+      "span": [
+        3,
+        6
+      ],
+      "open": [
+        "G"
+      ],
+      "probe": [
+        "E",
+        1
+      ],
+      "baseline": "dry",
+      "delta": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "isolatedSink",
+      "span": [
+        12,
+        15
+      ],
+      "open": [
+        "S"
+      ],
+      "bypass": "closed",
+      "probe": [
+        "D",
+        2
+      ],
+      "baseline": "dry",
+      "delta": [
+        2,
+        3
+      ],
+      "persistent": true
+    }
+  ],
+  "events": [
+    [
+      "alarm",
+      "D",
+      1,
+      1
+    ],
+    [
+      "testAsk",
+      "utility",
+      2
+    ],
+    [
+      "confirmValve",
+      "B",
+      "closed",
+      6
+    ],
+    [
+      "acceptDry",
+      "utility",
+      9
+    ],
+    [
+      "panelFit",
+      "utility",
+      "pU",
+      10
+    ],
+    [
+      "restoreBypass",
+      "B",
+      11
+    ],
+    [
+      "review",
+      "utility",
+      12
+    ],
+    [
+      "review",
+      "guest",
+      12
+    ],
+    [
+      "confirmValve",
+      "B",
+      "closed",
+      12
+    ],
+    [
+      "trial",
+      "sink",
+      "pS",
+      12
+    ],
+    [
+      "review",
+      "sink",
+      15
+    ]
+  ],
+  "control": {
+    "lateAlarm": [
+      "alarm",
+      "D",
+      1,
+      1
+    ],
+    "stillClosed": true,
+    "alternate": "pS"
+  }
+}
