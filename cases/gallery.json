@@ -1,0 +1,239 @@
+{
+  "lines": {
+    "basin": {
+      "valve": "N",
+      "port": "pN"
+    },
+    "washer": {
+      "valve": "W",
+      "port": "pW",
+      "panel": true
+    },
+    "filter": {
+      "valve": "F",
+      "port": "pF"
+    }
+  },
+  "cross": {
+    "valve": "X",
+    "joins": [
+      "basin",
+      "washer"
+    ]
+  },
+  "zones": {
+    "tray": [],
+    "common": [
+      "basin",
+      "washer"
+    ],
+    "basinBack": [
+      "basin"
+    ]
+  },
+  "mounts": {
+    "M": [
+      {
+        "boot": 1,
+        "zone": "tray"
+      },
+      {
+        "boot": 2,
+        "zone": "common"
+      },
+      {
+        "boot": 3,
+        "zone": "basinBack"
+      }
+    ]
+  },
+  "windows": [
+    {
+      "id": "mop",
+      "span": [
+        0,
+        2
+      ],
+      "open": [],
+      "probe": [
+        "M",
+        1
+      ],
+      "baseline": "damp",
+      "delta": [
+        -1,
+        0
+      ]
+    },
+    {
+      "id": "jointTest",
+      "span": [
+        2,
+        4
+      ],
+      "open": [
+        "N"
+      ],
+      "bypass": "closed",
+      "probe": [
+        "M",
+        2
+      ],
+      "baseline": "dry",
+      "delta": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "washerSolo",
+      "span": [
+        5,
+        8
+      ],
+      "open": [
+        "W"
+      ],
+      "bypass": "closed",
+      "probe": [
+        "M",
+        2
+      ],
+      "baseline": "dry",
+      "delta": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "basinWatch",
+      "span": [
+        8,
+        10
+      ],
+      "open": [
+        "N"
+      ],
+      "bypass": "closed",
+      "probe": [
+        "M",
+        3
+      ],
+      "baseline": "damp",
+      "delta": [
+        -2,
+        -1
+      ]
+    },
+    {
+      "id": "basinRetest",
+      "span": [
+        11,
+        13
+      ],
+      "open": [
+        "N"
+      ],
+      "bypass": "closed",
+      "probe": [
+        "M",
+        3
+      ],
+      "baseline": "dry",
+      "delta": [
+        1,
+        2
+      ],
+      "persistent": true
+    }
+  ],
+  "events": [
+    [
+      "alarm",
+      "M",
+      2,
+      1
+    ],
+    [
+      "testAsk",
+      "basin",
+      2
+    ],
+    [
+      "confirmValve",
+      "X",
+      "closed",
+      5
+    ],
+    [
+      "acceptDry",
+      "washer",
+      8
+    ],
+    [
+      "panelFit",
+      "washer",
+      "pW",
+      9
+    ],
+    [
+      "panelFit",
+      "filter",
+      "pF",
+      9
+    ],
+    [
+      "restoreBypass",
+      "X",
+      10
+    ],
+    [
+      "review",
+      "basin",
+      10
+    ],
+    [
+      "confirmValve",
+      "X",
+      "closed",
+      11
+    ],
+    [
+      "trial",
+      "basin",
+      "pN",
+      11
+    ],
+    [
+      "trial",
+      "filter",
+      "pF",
+      12
+    ],
+    [
+      "review",
+      "washer",
+      13
+    ],
+    [
+      "review",
+      "basin",
+      13
+    ],
+    [
+      "review",
+      "filter",
+      13
+    ]
+  ],
+  "control": {
+    "lateAlarm": [
+      "alarm",
+      "M",
+      1,
+      1
+    ],
+    "stillClosed": true,
+    "alternate": "pW"
+  }
+}
